@@ -20,3 +20,6 @@ shap
 
 # Handle imbalanced datasets
 imbalanced-learn
+
+# Live packet capture
+scapy
