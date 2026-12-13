@@ -36,33 +36,12 @@ from sklearn.metrics import (
 )
 from xgboost import XGBClassifier
 
+from ml.features import add_behavioral_features
+
 SPLITS_DIR = Path("data/processed/splits")
 MODEL_DIR = Path("model")
 IMP_MODEL_DIR = MODEL_DIR / "improved"
 IMP_OUT_DIR = Path("data/processed/improved_study")
-
-
-def add_behavioral_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Add 8 port/OS-independent behavioral ratio features (zero leakage)."""
-    out = df.copy()
-    eps = np.float32(1e-6)
-    out["fwd_bwd_pkt_ratio"] = (
-        out["Total Fwd Packets"] / (out["Total Backward Packets"] + np.float32(1.0))
-    ).astype(np.float32)
-    out["fwd_bwd_byte_ratio"] = (
-        out["Total Length of Fwd Packets"] / (out["Total Length of Bwd Packets"] + np.float32(1.0))
-    ).astype(np.float32)
-    out["flow_iat_cv"] = (out["Flow IAT Std"] / (out["Flow IAT Mean"] + eps)).astype(np.float32)
-    out["pkt_len_cv"] = (out["Packet Length Std"] / (out["Packet Length Mean"] + eps)).astype(np.float32)
-    out["syn_ack_ratio"] = (out["SYN Flag Count"] / (out["ACK Flag Count"] + np.float32(1.0))).astype(np.float32)
-    out["psh_fin_ratio"] = (out["PSH Flag Count"] / (out["FIN Flag Count"] + np.float32(1.0))).astype(np.float32)
-    out["bytes_per_pkt_fwd"] = (
-        out["Total Length of Fwd Packets"] / (out["Total Fwd Packets"] + np.float32(1.0))
-    ).astype(np.float32)
-    out["bytes_per_pkt_bwd"] = (
-        out["Total Length of Bwd Packets"] / (out["Total Backward Packets"] + np.float32(1.0))
-    ).astype(np.float32)
-    return out
 
 
 def compute_metrics(

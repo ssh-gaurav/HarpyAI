@@ -1,0 +1,10 @@
+{
+  "model_name": "improved_xgb_port_agnostic_behavioral",
+  "model_path": "model/improved/improved_xgb_model.joblib",
+  "features_path": "model/improved/improved_feature_columns.joblib",
+  "encoder_path": "model/category_encoder.joblib",
+  "isolation_forest_path": "model/improved/benign_isolation_forest.joblib",
+  "bot_threshold": 0.5,
+  "anomaly_audit": false,
+  "on_invalid": "reject"
+}
