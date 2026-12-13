@@ -1,0 +1,435 @@
+{
+  "files_evaluated": [
+    "data\\external\\cicids2018\\Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+    "data\\external\\cicids2018\\Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+    "data\\external\\cicids2018\\Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv"
+  ],
+  "cleaning_stats": {
+    "total_rows": 3145725,
+    "embedded_header_rows": 0,
+    "unknown_label_rows": 0,
+    "nan_or_inf_rows": 11851,
+    "invalid_negative_rows": 5,
+    "rejected_rows_approx": 11856,
+    "valid_rows": 3133869
+  },
+  "unknown_labels_rejected": {},
+  "baseline_69_features": {
+    "accuracy": 0.649874,
+    "macro_f1_present_classes": 0.354439,
+    "weighted_f1": 0.515236,
+    "binary_precision": 0.978642,
+    "binary_recall": 0.021823,
+    "binary_f1": 0.042695,
+    "binary_fpr": 0.000265,
+    "bot_total": 0,
+    "bot_recall": null,
+    "bot_misclassified_as_benign": 0,
+    "per_class_report": {
+      "BENIGN": {
+        "precision": 0.6472300037280463,
+        "recall": 0.9997346829063252,
+        "f1-score": 0.7857585384745603,
+        "support": 2012686.0
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "BruteForce": {
+        "precision": 0.2037037037037037,
+        "recall": 2.8875711064384962e-05,
+        "f1-score": 5.774323682338706e-05,
+        "support": 380943.0
+      },
+      "DDoS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 687742.0
+      },
+      "DoS": {
+        "precision": 0.9820116442481429,
+        "recall": 0.46586536629966857,
+        "f1-score": 0.631939330516905,
+        "support": 52498.0
+      },
+      "accuracy": 0.6498740055822372,
+      "macro avg": {
+        "precision": 0.36658907033597854,
+        "recall": 0.29312578498341163,
+        "f1-score": 0.2835511224456577,
+        "support": 3133869.0
+      },
+      "weighted avg": {
+        "precision": 0.45688697089225033,
+        "recall": 0.6498740055822372,
+        "f1-score": 0.5152362008825354,
+        "support": 3133869.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "WebAttack"
+    ],
+    "confusion_matrix": [
+      [
+        2012152,
+        43,
+        43,
+        0,
+        448,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        380932,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        687742,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        28041,
+        0,
+        0,
+        0,
+        24457,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "improved_76_features": {
+    "accuracy": 0.646201,
+    "macro_f1_present_classes": 0.293098,
+    "weighted_f1": 0.510031,
+    "binary_precision": 0.977479,
+    "binary_recall": 0.011342,
+    "binary_f1": 0.022425,
+    "binary_fpr": 0.000146,
+    "bot_total": 0,
+    "bot_recall": null,
+    "bot_misclassified_as_benign": 0,
+    "per_class_report": {
+      "BENIGN": {
+        "precision": 0.6448202241754594,
+        "recall": 0.9998544233924219,
+        "f1-score": 0.7840168928099394,
+        "support": 2012686.0
+      },
+      "Bot": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "BruteForce": {
+        "precision": 1.0,
+        "recall": 2.6250646422168145e-06,
+        "f1-score": 5.250115502541056e-06,
+        "support": 380943.0
+      },
+      "DDoS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 687742.0
+      },
+      "DoS": {
+        "precision": 0.9792083782535038,
+        "recall": 0.24221875119052155,
+        "f1-score": 0.3883696780893043,
+        "support": 52498.0
+      },
+      "PortScan": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.6462012292153884,
+      "macro avg": {
+        "precision": 0.4373381004048272,
+        "recall": 0.20701263327459762,
+        "f1-score": 0.19539863683579103,
+        "support": 3133869.0
+      },
+      "weighted avg": {
+        "precision": 0.5520875694409566,
+        "recall": 0.6462012292153884,
+        "f1-score": 0.5100310368037553,
+        "support": 3133869.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "WebAttack"
+    ],
+    "confusion_matrix": [
+      [
+        2012393,
+        1,
+        0,
+        0,
+        270,
+        0,
+        0,
+        22,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        380942,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        687742,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        39782,
+        0,
+        0,
+        0,
+        12716,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "feature_drift_vs_2017_train": [
+    {
+      "feature": "Destination Port",
+      "ks_statistic": 0.9946,
+      "ks_pvalue": 0.0,
+      "psi": 13.6713,
+      "train_2017_median": 80.0,
+      "ext_2018_median": 21.0
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "ks_statistic": 0.8685,
+      "ks_pvalue": 0.0,
+      "psi": 9.8461,
+      "train_2017_median": 66.0,
+      "ext_2018_median": 0.0
+    },
+    {
+      "feature": "Flow Duration",
+      "ks_statistic": 0.9283,
+      "ks_pvalue": 0.0,
+      "psi": 9.701,
+      "train_2017_median": 50631.5,
+      "ext_2018_median": 2.0
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "ks_statistic": 0.8685,
+      "ks_pvalue": 0.0,
+      "psi": 9.5732,
+      "train_2017_median": 40.0,
+      "ext_2018_median": 0.0
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "ks_statistic": 0.8423,
+      "ks_pvalue": 0.0,
+      "psi": 8.7066,
+      "train_2017_median": 251.0,
+      "ext_2018_median": 26883.0
+    },
+    {
+      "feature": "Init_Win_bytes_backward",
+      "ks_statistic": 0.4835,
+      "ks_pvalue": 0.0,
+      "psi": 8.4211,
+      "train_2017_median": 0.0,
+      "ext_2018_median": 0.0
+    },
+    {
+      "feature": "pkt_len_cv",
+      "ks_statistic": 0.7802,
+      "ks_pvalue": 0.0,
+      "psi": 7.3935,
+      "train_2017_median": 0.6774,
+      "ext_2018_median": 0.0
+    },
+    {
+      "feature": "flow_iat_cv",
+      "ks_statistic": 0.691,
+      "ks_pvalue": 0.0,
+      "psi": 5.935,
+      "train_2017_median": 1.6092,
+      "ext_2018_median": 0.0
+    },
+    {
+      "feature": "min_seg_size_forward",
+      "ks_statistic": 0.9572,
+      "ks_pvalue": 0.0,
+      "psi": 5.4411,
+      "train_2017_median": 20.0,
+      "ext_2018_median": 40.0
+    }
+  ]
+}

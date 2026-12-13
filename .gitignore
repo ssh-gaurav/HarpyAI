@@ -14,6 +14,7 @@ __pycache__/
 # Raw & large processed datasets
 MachineLearningCSV.zip
 data/raw/
+data/external/
 data/processed/*.pkl
 data/processed/splits/
 

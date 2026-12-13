@@ -1,0 +1,1001 @@
+{
+  "task1_verification": {
+    "total_valid_rows": 1044525,
+    "ground_truth_counts": {
+      "BENIGN": 758334,
+      "Bot": 286191
+    },
+    "always_benign_dummy": {
+      "accuracy": 0.726008,
+      "binary_precision": 0.0,
+      "binary_recall": 0.0,
+      "binary_fpr": 0.0,
+      "binary_fnr": 1.0,
+      "macro_f1_present_2_classes": 0.420629
+    },
+    "encoder_classes": [
+      "BENIGN",
+      "Bot",
+      "BruteForce",
+      "DDoS",
+      "DoS",
+      "Heartbleed",
+      "Infiltration",
+      "PortScan",
+      "WebAttack"
+    ],
+    "baseline_69_features": {
+      "cm_total_sum": 1044525,
+      "cm_row_sums": [
+        758334,
+        286191,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cm_pred_sums": {
+        "BENIGN": 1044299,
+        "Bot": 49,
+        "BruteForce": 0,
+        "DDoS": 0,
+        "DoS": 177,
+        "Heartbleed": 0,
+        "Infiltration": 0,
+        "PortScan": 0,
+        "WebAttack": 0
+      },
+      "binary_counts": {
+        "TN": 758153,
+        "FP": 181,
+        "FN": 286146,
+        "TP": 45,
+        "FNR": 0.999843
+      },
+      "accuracy": 0.725878,
+      "accuracy_vs_always_benign": -0.00013
+    },
+    "improved_76_features": {
+      "cm_total_sum": 1044525,
+      "cm_row_sums": [
+        758334,
+        286191,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cm_pred_sums": {
+        "BENIGN": 1044404,
+        "Bot": 0,
+        "BruteForce": 0,
+        "DDoS": 0,
+        "DoS": 113,
+        "Heartbleed": 0,
+        "Infiltration": 0,
+        "PortScan": 8,
+        "WebAttack": 0
+      },
+      "binary_counts": {
+        "TN": 758213,
+        "FP": 121,
+        "FN": 286191,
+        "TP": 0,
+        "FNR": 1.0
+      },
+      "accuracy": 0.725893,
+      "accuracy_vs_always_benign": -0.000115
+    }
+  },
+  "task3_top15_bot_drift": [
+    {
+      "feature": "Packet Length Mean",
+      "psi": 9.6338,
+      "ks_stat": 0.4993,
+      "train_2017_median": 6.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 2.5714,
+      "train_2017_q90": 42.75,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 56.875,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Flow IAT Max",
+      "psi": 9.5356,
+      "ks_stat": 0.6212,
+      "train_2017_median": 68531.5,
+      "ext_2018_median": 6107.0,
+      "train_2017_q10": 21.0,
+      "train_2017_q90": 513781.9,
+      "ext_2018_q10": 465.0,
+      "ext_2018_q90": 10797.1,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.1
+    },
+    {
+      "feature": "Average Packet Size",
+      "psi": 9.4885,
+      "ks_stat": 0.4994,
+      "train_2017_median": 9.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 3.0,
+      "train_2017_q90": 48.8571,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 65.0,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Flow Duration",
+      "psi": 9.1551,
+      "ks_stat": 0.6192,
+      "train_2017_median": 70989.5,
+      "ext_2018_median": 7422.5,
+      "train_2017_q10": 21.0,
+      "train_2017_q90": 1018665.5,
+      "ext_2018_q10": 465.0,
+      "ext_2018_q90": 11793.0,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.09
+    },
+    {
+      "feature": "Max Packet Length",
+      "psi": 9.061,
+      "ks_stat": 0.4992,
+      "train_2017_median": 6.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 6.0,
+      "train_2017_q90": 196.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 326.0,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Flow Packets/s",
+      "psi": 8.9827,
+      "ks_stat": 0.6021,
+      "train_2017_median": 100.0272,
+      "ext_2018_median": 986.2628,
+      "train_2017_q10": 5.8901,
+      "train_2017_q90": 95238.0938,
+      "ext_2018_q10": 595.2381,
+      "ext_2018_q90": 4301.0752,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.02
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "psi": 8.9279,
+      "ks_stat": 0.5999,
+      "train_2017_median": 57.1584,
+      "ext_2018_median": 504.4391,
+      "train_2017_q10": 2.945,
+      "train_2017_q90": 47619.0469,
+      "ext_2018_q10": 256.2569,
+      "ext_2018_q90": 4301.0752,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.02
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "psi": 8.9237,
+      "ks_stat": 0.6021,
+      "train_2017_median": 11663.5,
+      "ext_2018_median": 1150.75,
+      "train_2017_q10": 21.0,
+      "train_2017_q90": 203733.1031,
+      "ext_2018_q10": 465.0,
+      "ext_2018_q90": 1959.5,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.02
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "psi": 8.8008,
+      "ks_stat": 0.4995,
+      "train_2017_median": 18.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 6.0,
+      "train_2017_q90": 134.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 129.0,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.1,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "psi": 8.8008,
+      "ks_stat": 0.4995,
+      "train_2017_median": 18.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 6.0,
+      "train_2017_q90": 134.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 129.0,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.1,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "fwd_bwd_byte_ratio",
+      "psi": 8.5081,
+      "ks_stat": 0.4432,
+      "train_2017_median": 0.8571,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1.5407,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2.5077,
+      "train_2017_zero_pct": 25.73,
+      "ext_2018_zero_pct": 50.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "psi": 8.3282,
+      "ks_stat": 0.5005,
+      "train_2017_median": 42.8688,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 2.945,
+      "train_2017_q90": 47619.0469,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 398.2477,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 50.05,
+      "ext_out_of_2017_range_pct": 50.05
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "psi": 7.9968,
+      "ks_stat": 0.4992,
+      "train_2017_median": 4975.49,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 17.6438,
+      "train_2017_q90": 600000.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 45224.1328,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "pkt_len_cv",
+      "psi": 6.9976,
+      "ks_stat": 0.4744,
+      "train_2017_median": 1.2472,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1.7777,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2.0291,
+      "train_2017_zero_pct": 37.68,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.29
+    },
+    {
+      "feature": "fwd_bwd_pkt_ratio",
+      "psi": 6.3033,
+      "ks_stat": 0.5211,
+      "train_2017_median": 0.75,
+      "ext_2018_median": 2.0,
+      "train_2017_q10": 0.5,
+      "train_2017_q90": 1.0,
+      "ext_2018_q10": 0.6,
+      "ext_2018_q90": 2.0,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 52.5
+    }
+  ],
+  "task3_top15_benign_drift": [
+    {
+      "feature": "min_seg_size_forward",
+      "psi": 3.9695,
+      "ks_stat": 0.4719,
+      "train_2017_median": 20.0,
+      "ext_2018_median": 20.0,
+      "train_2017_q10": 20.0,
+      "train_2017_q90": 32.0,
+      "ext_2018_q10": 8.0,
+      "ext_2018_q90": 20.0,
+      "train_2017_zero_pct": 0.07,
+      "ext_2018_zero_pct": 4.46,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Fwd Header Length",
+      "psi": 2.6756,
+      "ks_stat": 0.2599,
+      "train_2017_median": 64.0,
+      "ext_2018_median": 108.0,
+      "train_2017_q10": 20.0,
+      "train_2017_q90": 364.0,
+      "ext_2018_q10": 8.0,
+      "ext_2018_q90": 212.0,
+      "train_2017_zero_pct": 0.07,
+      "ext_2018_zero_pct": 4.46,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "psi": 2.0303,
+      "ks_stat": 0.4154,
+      "train_2017_median": 2.0,
+      "ext_2018_median": 9.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 192.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 205066.6,
+      "train_2017_zero_pct": 40.96,
+      "ext_2018_zero_pct": 45.72,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "psi": 1.907,
+      "ks_stat": 0.3256,
+      "train_2017_median": 3.0,
+      "ext_2018_median": 143068.6641,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 4084748.375,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 1116442.675,
+      "train_2017_zero_pct": 40.5,
+      "ext_2018_zero_pct": 43.11,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "psi": 1.8829,
+      "ks_stat": 0.3731,
+      "train_2017_median": 4.0,
+      "ext_2018_median": 199509.2812,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 4287106.5,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 3097675.25,
+      "train_2017_zero_pct": 24.99,
+      "ext_2018_zero_pct": 21.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "psi": 1.7937,
+      "ks_stat": 0.3003,
+      "train_2017_median": 3.0,
+      "ext_2018_median": 161847.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 10067687.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 3010246.9,
+      "train_2017_zero_pct": 40.5,
+      "ext_2018_zero_pct": 43.11,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "psi": 1.7715,
+      "ks_stat": 0.3072,
+      "train_2017_median": 3.0,
+      "ext_2018_median": 428216.5,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 60430576.4,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 90300000.0,
+      "train_2017_zero_pct": 40.5,
+      "ext_2018_zero_pct": 43.11,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "psi": 1.7179,
+      "ks_stat": 0.3543,
+      "train_2017_median": 4.0,
+      "ext_2018_median": 588626.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 10080010.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 10100000.0,
+      "train_2017_zero_pct": 24.99,
+      "ext_2018_zero_pct": 21.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Max Packet Length",
+      "psi": 1.6055,
+      "ks_stat": 0.2006,
+      "train_2017_median": 98.0,
+      "ext_2018_median": 134.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1590.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 1173.0,
+      "train_2017_zero_pct": 12.52,
+      "ext_2018_zero_pct": 20.34,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "psi": 1.5243,
+      "ks_stat": 0.3101,
+      "train_2017_median": 25.5739,
+      "ext_2018_median": 4.1501,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 13071.8955,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2092.4889,
+      "train_2017_zero_pct": 11.71,
+      "ext_2018_zero_pct": 14.23,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "psi": 1.4677,
+      "ks_stat": 0.3377,
+      "train_2017_median": 4.0,
+      "ext_2018_median": 1087888.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 60900000.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 112000000.0,
+      "train_2017_zero_pct": 24.99,
+      "ext_2018_zero_pct": 21.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Bwd Header Length",
+      "psi": 1.4374,
+      "ks_stat": 0.2603,
+      "train_2017_median": 40.0,
+      "ext_2018_median": 92.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 360.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 228.0,
+      "train_2017_zero_pct": 11.71,
+      "ext_2018_zero_pct": 14.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Flow IAT Max",
+      "psi": 1.3899,
+      "ks_stat": 0.3046,
+      "train_2017_median": 31550.0,
+      "ext_2018_median": 548713.0,
+      "train_2017_q10": 48.0,
+      "train_2017_q90": 10000000.0,
+      "ext_2018_q10": 186.0,
+      "ext_2018_q90": 10200000.0,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "Flow Packets/s",
+      "psi": 1.2352,
+      "ks_stat": 0.302,
+      "train_2017_median": 85.0358,
+      "ext_2018_median": 10.7457,
+      "train_2017_q10": 0.4748,
+      "train_2017_q90": 45454.5469,
+      "ext_2018_q10": 0.5169,
+      "ext_2018_q90": 12711.8643,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.01
+    },
+    {
+      "feature": "Flow Duration",
+      "psi": 1.2045,
+      "ks_stat": 0.3022,
+      "train_2017_median": 38859.5,
+      "ext_2018_median": 1349274.5,
+      "train_2017_q10": 51.0,
+      "train_2017_q90": 61310703.0,
+      "ext_2018_q10": 205.0,
+      "ext_2018_q90": 112638800.0,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 0.0
+    }
+  ],
+  "task3_behavioral_bot_drift": [
+    {
+      "feature": "fwd_bwd_byte_ratio",
+      "psi": 8.5081,
+      "ks_stat": 0.4432,
+      "train_2017_median": 0.8571,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1.5407,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2.5077,
+      "train_2017_zero_pct": 25.73,
+      "ext_2018_zero_pct": 50.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "pkt_len_cv",
+      "psi": 6.9976,
+      "ks_stat": 0.4744,
+      "train_2017_median": 1.2472,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1.7777,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2.0291,
+      "train_2017_zero_pct": 37.68,
+      "ext_2018_zero_pct": 50.07,
+      "ext_out_of_2017_range_pct": 0.29
+    },
+    {
+      "feature": "fwd_bwd_pkt_ratio",
+      "psi": 6.3033,
+      "ks_stat": 0.5211,
+      "train_2017_median": 0.75,
+      "ext_2018_median": 2.0,
+      "train_2017_q10": 0.5,
+      "train_2017_q90": 1.0,
+      "ext_2018_q10": 0.6,
+      "ext_2018_q90": 2.0,
+      "train_2017_zero_pct": 0.0,
+      "ext_2018_zero_pct": 0.0,
+      "ext_out_of_2017_range_pct": 52.5
+    },
+    {
+      "feature": "bytes_per_pkt_bwd",
+      "psi": 6.0424,
+      "ks_stat": 0.4997,
+      "train_2017_median": 4.5,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 3.0,
+      "train_2017_q90": 33.5,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 25.8,
+      "train_2017_zero_pct": 0.15,
+      "ext_2018_zero_pct": 50.1,
+      "ext_out_of_2017_range_pct": 2.01
+    },
+    {
+      "feature": "bytes_per_pkt_fwd",
+      "psi": 4.3513,
+      "ks_stat": 0.4429,
+      "train_2017_median": 3.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 41.6,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 81.5,
+      "train_2017_zero_pct": 25.73,
+      "ext_2018_zero_pct": 50.44,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "flow_iat_cv",
+      "psi": 3.4229,
+      "ks_stat": 0.3491,
+      "train_2017_median": 1.3656,
+      "ext_2018_median": 1.199,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 2.3872,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 2.2363,
+      "train_2017_zero_pct": 37.68,
+      "ext_2018_zero_pct": 49.92,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "psh_fin_ratio",
+      "psi": 0.0,
+      "ks_stat": 0.1236,
+      "train_2017_median": 1.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 1.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 1.0,
+      "train_2017_zero_pct": 37.68,
+      "ext_2018_zero_pct": 50.05,
+      "ext_out_of_2017_range_pct": 0.0
+    },
+    {
+      "feature": "syn_ack_ratio",
+      "psi": 0.0,
+      "ks_stat": 0.0,
+      "train_2017_median": 0.0,
+      "ext_2018_median": 0.0,
+      "train_2017_q10": 0.0,
+      "train_2017_q90": 0.0,
+      "ext_2018_q10": 0.0,
+      "ext_2018_q90": 0.0,
+      "train_2017_zero_pct": 100.0,
+      "ext_2018_zero_pct": 100.0,
+      "ext_out_of_2017_range_pct": 0.0
+    }
+  ],
+  "task4_probability_analysis": {
+    "sample_size": 50000,
+    "baseline_69": {
+      "p_benign_quantiles": {
+        "p0": 0.0,
+        "p10": 0.999952,
+        "p25": 0.999955,
+        "p50": 0.999958,
+        "p75": 0.999962,
+        "p90": 0.999965,
+        "p99": 0.999975,
+        "p100": 0.999997
+      },
+      "p_bot_quantiles": {
+        "p0": 0.0,
+        "p10": 5e-06,
+        "p25": 6e-06,
+        "p50": 7e-06,
+        "p75": 3.1e-05,
+        "p90": 3.4e-05,
+        "p99": 4.8e-05,
+        "p100": 1.0
+      },
+      "pct_high_conf_benign_gt_0.90": 99.99,
+      "pct_high_conf_benign_gt_0.99": 99.99,
+      "pct_near_boundary_0.40_to_0.60": 0.0
+    },
+    "improved_76": {
+      "p_benign_quantiles": {
+        "p0": 0.835576,
+        "p10": 0.999932,
+        "p25": 0.999948,
+        "p50": 0.999955,
+        "p75": 0.999964,
+        "p90": 0.999975,
+        "p99": 0.999992,
+        "p100": 0.999995
+      },
+      "p_bot_quantiles": {
+        "p0": 0.0,
+        "p10": 2e-06,
+        "p25": 3e-06,
+        "p50": 3e-06,
+        "p75": 2e-05,
+        "p90": 2.9e-05,
+        "p99": 4.1e-05,
+        "p100": 0.164302
+      },
+      "pct_high_conf_benign_gt_0.90": 100.0,
+      "pct_high_conf_benign_gt_0.99": 100.0,
+      "pct_near_boundary_0.40_to_0.60": 0.0
+    }
+  },
+  "task5_external_shap": {
+    "baseline_69": {
+      "top_features_pushing_2018_bot_to_benign": [
+        {
+          "feature": "Destination Port",
+          "mean_shap_toward_benign_on_2018_bot": 0.7843999862670898,
+          "mean_shap_on_bot_class_on_2018_bot": 0.9717000126838684,
+          "mean_abs_shap_external": 1.0506000518798828
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_shap_toward_benign_on_2018_bot": 0.49970000982284546,
+          "mean_shap_on_bot_class_on_2018_bot": -0.016699999570846558,
+          "mean_abs_shap_external": 0.052799999713897705
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_shap_toward_benign_on_2018_bot": 0.40610000491142273,
+          "mean_shap_on_bot_class_on_2018_bot": 0.1460999995470047,
+          "mean_abs_shap_external": 0.1670999974012375
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_shap_toward_benign_on_2018_bot": 0.3831000030040741,
+          "mean_shap_on_bot_class_on_2018_bot": -0.461899995803833,
+          "mean_abs_shap_external": 0.2847999930381775
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_shap_toward_benign_on_2018_bot": 0.21310000121593475,
+          "mean_shap_on_bot_class_on_2018_bot": -0.009399999864399433,
+          "mean_abs_shap_external": 0.05889999866485596
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "mean_shap_toward_benign_on_2018_bot": 0.18940000236034393,
+          "mean_shap_on_bot_class_on_2018_bot": 0.02250000089406967,
+          "mean_abs_shap_external": 0.093299999833107
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_shap_toward_benign_on_2018_bot": 0.1550000011920929,
+          "mean_shap_on_bot_class_on_2018_bot": -0.15230000019073486,
+          "mean_abs_shap_external": 0.25220000743865967
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "mean_shap_toward_benign_on_2018_bot": 0.12720000743865967,
+          "mean_shap_on_bot_class_on_2018_bot": 0.12309999763965607,
+          "mean_abs_shap_external": 0.390500009059906
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "mean_shap_toward_benign_on_2018_bot": 0.1136000007390976,
+          "mean_shap_on_bot_class_on_2018_bot": -0.010599999688565731,
+          "mean_abs_shap_external": 0.11980000138282776
+        },
+        {
+          "feature": "Bwd Packet Length Min",
+          "mean_shap_toward_benign_on_2018_bot": 0.09200000017881393,
+          "mean_shap_on_bot_class_on_2018_bot": 0.02979999966919422,
+          "mean_abs_shap_external": 0.04560000076889992
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_shap_toward_benign_on_2018_bot": 0.08659999817609787,
+          "mean_shap_on_bot_class_on_2018_bot": 0.6215000152587891,
+          "mean_abs_shap_external": 0.32749998569488525
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "mean_shap_toward_benign_on_2018_bot": 0.06909999996423721,
+          "mean_shap_on_bot_class_on_2018_bot": 0.03799999877810478,
+          "mean_abs_shap_external": 0.18160000443458557
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "mean_shap_toward_benign_on_2018_bot": 0.06469999998807907,
+          "mean_shap_on_bot_class_on_2018_bot": 0.00989999994635582,
+          "mean_abs_shap_external": 0.12110000103712082
+        },
+        {
+          "feature": "Flow IAT Min",
+          "mean_shap_toward_benign_on_2018_bot": 0.06379999965429306,
+          "mean_shap_on_bot_class_on_2018_bot": 0.019899999722838402,
+          "mean_abs_shap_external": 0.19830000400543213
+        },
+        {
+          "feature": "Fwd Header Length",
+          "mean_shap_toward_benign_on_2018_bot": 0.052000001072883606,
+          "mean_shap_on_bot_class_on_2018_bot": -0.05050000175833702,
+          "mean_abs_shap_external": 0.20919999480247498
+        }
+      ],
+      "top_global_external_features": [
+        {
+          "feature": "Destination Port",
+          "mean_abs_shap_external": 1.0506000518798828
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "mean_abs_shap_external": 0.390500009059906
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs_shap_external": 0.32749998569488525
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs_shap_external": 0.2847999930381775
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "mean_abs_shap_external": 0.2777000069618225
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs_shap_external": 0.25220000743865967
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs_shap_external": 0.2460000067949295
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs_shap_external": 0.23080000281333923
+        },
+        {
+          "feature": "Flow Duration",
+          "mean_abs_shap_external": 0.22679999470710754
+        },
+        {
+          "feature": "Fwd Header Length",
+          "mean_abs_shap_external": 0.20919999480247498
+        },
+        {
+          "feature": "Flow IAT Min",
+          "mean_abs_shap_external": 0.19830000400543213
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "mean_abs_shap_external": 0.18160000443458557
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "mean_abs_shap_external": 0.1761000007390976
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs_shap_external": 0.1670999974012375
+        },
+        {
+          "feature": "Bwd IAT Min",
+          "mean_abs_shap_external": 0.12470000237226486
+        }
+      ]
+    },
+    "improved_76": {
+      "top_features_pushing_2018_bot_to_benign": [
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_shap_toward_benign_on_2018_bot": 0.6218000054359436,
+          "mean_shap_on_bot_class_on_2018_bot": -0.11069999635219574,
+          "mean_abs_shap_external": 0.4259999990463257
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_shap_toward_benign_on_2018_bot": 0.5536999702453613,
+          "mean_shap_on_bot_class_on_2018_bot": -0.04100000113248825,
+          "mean_abs_shap_external": 0.14319999516010284
+        },
+        {
+          "feature": "Max Packet Length",
+          "mean_shap_toward_benign_on_2018_bot": 0.4754999876022339,
+          "mean_shap_on_bot_class_on_2018_bot": 0.02280000038444996,
+          "mean_abs_shap_external": 0.08799999952316284
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "mean_shap_toward_benign_on_2018_bot": 0.2793999910354614,
+          "mean_shap_on_bot_class_on_2018_bot": -0.03689999878406525,
+          "mean_abs_shap_external": 0.1120000034570694
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_shap_toward_benign_on_2018_bot": 0.2467000037431717,
+          "mean_shap_on_bot_class_on_2018_bot": 0.18459999561309814,
+          "mean_abs_shap_external": 0.4848000109195709
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "mean_shap_toward_benign_on_2018_bot": 0.21150000393390656,
+          "mean_shap_on_bot_class_on_2018_bot": 0.00430000014603138,
+          "mean_abs_shap_external": 0.303600013256073
+        },
+        {
+          "feature": "min_seg_size_forward",
+          "mean_shap_toward_benign_on_2018_bot": 0.20550000667572021,
+          "mean_shap_on_bot_class_on_2018_bot": 0.0,
+          "mean_abs_shap_external": 0.48489999771118164
+        },
+        {
+          "feature": "Flow IAT Min",
+          "mean_shap_toward_benign_on_2018_bot": 0.0869000032544136,
+          "mean_shap_on_bot_class_on_2018_bot": -0.29179999232292175,
+          "mean_abs_shap_external": 0.19830000400543213
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_shap_toward_benign_on_2018_bot": 0.08349999785423279,
+          "mean_shap_on_bot_class_on_2018_bot": 0.03700000047683716,
+          "mean_abs_shap_external": 0.27639999985694885
+        },
+        {
+          "feature": "Fwd Header Length",
+          "mean_shap_toward_benign_on_2018_bot": 0.08299999684095383,
+          "mean_shap_on_bot_class_on_2018_bot": -0.019099999219179153,
+          "mean_abs_shap_external": 0.133200004696846
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "mean_shap_toward_benign_on_2018_bot": 0.0737999975681305,
+          "mean_shap_on_bot_class_on_2018_bot": -0.00419999985024333,
+          "mean_abs_shap_external": 0.11420000344514847
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "mean_shap_toward_benign_on_2018_bot": 0.07190000265836716,
+          "mean_shap_on_bot_class_on_2018_bot": -0.24289999902248383,
+          "mean_abs_shap_external": 0.17749999463558197
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "mean_shap_toward_benign_on_2018_bot": 0.06480000168085098,
+          "mean_shap_on_bot_class_on_2018_bot": -0.009800000116229057,
+          "mean_abs_shap_external": 0.04919999837875366
+        },
+        {
+          "feature": "Bwd Header Length",
+          "mean_shap_toward_benign_on_2018_bot": 0.06080000102519989,
+          "mean_shap_on_bot_class_on_2018_bot": -0.003599999938160181,
+          "mean_abs_shap_external": 0.08889999985694885
+        },
+        {
+          "feature": "Bwd IAT Std",
+          "mean_shap_toward_benign_on_2018_bot": 0.04960000142455101,
+          "mean_shap_on_bot_class_on_2018_bot": -0.3111000061035156,
+          "mean_abs_shap_external": 0.05310000106692314
+        }
+      ],
+      "top_global_external_features": [
+        {
+          "feature": "min_seg_size_forward",
+          "mean_abs_shap_external": 0.48489999771118164
+        },
+        {
+          "feature": "Init_Win_bytes_forward",
+          "mean_abs_shap_external": 0.4848000109195709
+        },
+        {
+          "feature": "Init_Win_bytes_backward",
+          "mean_abs_shap_external": 0.4259999990463257
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "mean_abs_shap_external": 0.303600013256073
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "mean_abs_shap_external": 0.27639999985694885
+        },
+        {
+          "feature": "fwd_bwd_byte_ratio",
+          "mean_abs_shap_external": 0.23759999871253967
+        },
+        {
+          "feature": "Total Length of Fwd Packets",
+          "mean_abs_shap_external": 0.22429999709129333
+        },
+        {
+          "feature": "Packet Length Mean",
+          "mean_abs_shap_external": 0.2079000025987625
+        },
+        {
+          "feature": "flow_iat_cv",
+          "mean_abs_shap_external": 0.20170000195503235
+        },
+        {
+          "feature": "Flow IAT Min",
+          "mean_abs_shap_external": 0.19830000400543213
+        },
+        {
+          "feature": "Fwd IAT Min",
+          "mean_abs_shap_external": 0.18880000710487366
+        },
+        {
+          "feature": "Bwd Packets/s",
+          "mean_abs_shap_external": 0.1850000023841858
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "mean_abs_shap_external": 0.17749999463558197
+        },
+        {
+          "feature": "Flow Duration",
+          "mean_abs_shap_external": 0.1453000009059906
+        },
+        {
+          "feature": "Average Packet Size",
+          "mean_abs_shap_external": 0.14319999516010284
+        }
+      ]
+    }
+  }
+}
