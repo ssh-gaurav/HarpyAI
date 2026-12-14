@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import unittest
 
 import joblib
+import pandas as pd
 
 from capture.flow_builder import (
     ACK_FLAG,
@@ -113,6 +115,38 @@ class TestFlowBuilderAndExtractor(unittest.TestCase):
         flushed = fb.process_packet(_pkt(10_000_000, "1.1.1.1", "2.2.2.2", 1234, 80, flags=ACK_FLAG))
         self.assertIsNotNone(flushed)
         self.assertEqual(fb.active_flow_count, 0)
+
+    def test_zero_duration_flow_rejected_consistently_with_training(self) -> None:
+        fb = FlowBuilder()
+        fb.process_packet(_pkt(1_000_000, "10.0.0.1", "10.0.0.2", 12345, 80, hdr=20, payload=50, flags=SYN_FLAG))
+        flushed = fb.flush_all()
+        self.assertEqual(len(flushed), 1)
+        feats = extract_flow_features(flushed[0])
+        self.assertEqual(feats["Flow Duration"], 0)
+        self.assertTrue(math.isinf(feats["Flow Packets/s"]))
+        self.assertTrue(math.isinf(feats["Flow Bytes/s"]))
+
+        # Both models must reject zero-duration Inf flow consistently with training
+        preds_imp, st_imp, _ = self.imp_pred.predict_batch(pd.DataFrame([feats]))
+        preds_base, st_base, _ = self.base_pred.predict_batch(pd.DataFrame([feats]))
+        self.assertEqual(st_imp.rejected_rows, 1)
+        self.assertEqual(st_base.rejected_rows, 1)
+        self.assertTrue(preds_imp.empty)
+        self.assertTrue(preds_base.empty)
+
+    def test_active_idle_and_subflow_calculations(self) -> None:
+        fb = FlowBuilder(idle_timeout_s=30.0, activity_timeout_s=5.0)
+        fb.process_packet(_pkt(0, "10.0.0.1", "10.0.0.2", 5000, 443, hdr=20, payload=10, flags=ACK_FLAG))
+        fb.process_packet(_pkt(500_000, "10.0.0.1", "10.0.0.2", 5000, 443, hdr=20, payload=10, flags=ACK_FLAG))
+        # >5s idle gap -> triggers both new subflow (>1s) and idle/active window (>5s)
+        fb.process_packet(_pkt(7_000_000, "10.0.0.1", "10.0.0.2", 5000, 443, hdr=20, payload=10, flags=ACK_FLAG))
+        flushed = fb.flush_all()[0]
+        feats = extract_flow_features(flushed)
+        self.assertEqual(feats["min_seg_size_forward"], 20)
+        self.assertEqual(feats["Fwd Header Length"], 60)
+        self.assertEqual(feats["Subflow Fwd Packets"], 1)  # 3 // 2 subflows
+        self.assertEqual(feats["Idle Min"], 6_500_000.0)
+        self.assertEqual(feats["Active Min"], 500_000.0)
 
 
 if __name__ == "__main__":

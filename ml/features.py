@@ -146,8 +146,16 @@ def clean_and_validate_inputs(
     else:
         raise ValueError(f"Unsupported on_invalid={on_invalid!r}; expected 'reject' or 'raise'.")
 
-    if not work.empty and needs_behavioral:
+    if needs_behavioral and not work.empty:
         work = add_behavioral_features(work)
+    elif needs_behavioral and work.empty:
+        return pd.DataFrame(columns=required, dtype=np.float32), ValidationStats(
+            total_rows=total_rows,
+            nan_or_inf_rows=nan_count,
+            invalid_negative_rows=neg_count,
+            rejected_rows=rejected_count,
+            valid_rows=0,
+        )
 
     missing_cols = [c for c in required if c not in work.columns]
     if missing_cols:

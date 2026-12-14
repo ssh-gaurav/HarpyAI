@@ -48,10 +48,15 @@ def extract_flow_features(flow: FlowRecord) -> dict[str, Any]:
     act_min, act_max, act_mean, act_std = _stats(active_list)
     idle_min, idle_max, idle_mean, idle_std = _stats(flow.idle_durations_us)
 
-    flow_bytes_s = float(total_bytes / duration_s) if duration_s > 0.0 else 0.0
-    flow_pkts_s = float(total_pkts / duration_s) if duration_s > 0.0 else 0.0
-    fwd_pkts_s = float(flow.fwd_packets / duration_s) if duration_s > 0.0 else 0.0
-    bwd_pkts_s = float(flow.bwd_packets / duration_s) if duration_s > 0.0 else 0.0
+    def _rate(numerator: int) -> float:
+        if duration_s > 0.0:
+            return float(numerator / duration_s)
+        return float("inf") if numerator > 0 else float("nan")
+
+    flow_bytes_s = _rate(total_bytes)
+    flow_pkts_s = _rate(total_pkts)
+    fwd_pkts_s = _rate(flow.fwd_packets)
+    bwd_pkts_s = _rate(flow.bwd_packets)
 
     down_up_ratio = float(flow.bwd_packets // flow.fwd_packets) if flow.fwd_packets > 0 else 0.0
     avg_pkt_size = float(total_bytes / total_pkts) if total_pkts > 0 else 0.0

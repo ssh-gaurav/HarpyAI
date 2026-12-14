@@ -125,7 +125,7 @@ def extract_packet_metadata(pkt: Any) -> PacketMetadata | None:
         dst_port=dst_port,
         protocol=proto,
         packet_length=pkt_len,
-        header_length=ip_hdr_len + l4_hdr_len,
+        header_length=l4_hdr_len,
         payload_length=payload_len,
         tcp_flags=tcp_flags,
         tcp_window=tcp_window,

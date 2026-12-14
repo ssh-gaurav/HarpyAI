@@ -50,7 +50,7 @@ class TestPacketSniffer(unittest.TestCase):
         self.assertEqual(meta.tcp_window, 64240)
         self.assertEqual(meta.tcp_flags, 0x12)  # SYN + ACK
         self.assertEqual(meta.payload_length, len(b"SECRET_PAYLOAD"))
-        self.assertEqual(meta.header_length, 40)
+        self.assertEqual(meta.header_length, 20)
         self.assertEqual(meta.timestamp_us, 1700000000123456)
         self.assertFalse(hasattr(meta, "payload"))
 
@@ -61,6 +61,7 @@ class TestPacketSniffer(unittest.TestCase):
         self.assertEqual(meta.protocol, 17)
         self.assertEqual(meta.tcp_flags, 0)
         self.assertEqual(meta.tcp_window, -1)
+        self.assertEqual(meta.header_length, 8)
         self.assertEqual(meta.payload_length, 3)
 
     def test_non_ip_packet_ignored(self) -> None:
