@@ -25,6 +25,9 @@ model/**/*.pkl
 # Accidental duplicate copies
 * - Copy.png
 
+# Live IDS alert logs
+logs/
+
 # OS & IDE
 .DS_Store
 Thumbs.db
