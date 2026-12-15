@@ -23,3 +23,8 @@ imbalanced-learn
 
 # Live packet capture
 scapy
+
+# FastAPI backend
+fastapi
+uvicorn[standard]
+python-multipart

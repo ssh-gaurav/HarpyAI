@@ -25,8 +25,16 @@ model/**/*.pkl
 # Accidental duplicate copies
 * - Copy.png
 
-# Live IDS alert logs
+# Live IDS alert logs & SQLite DB
 logs/
+data/*.db*
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Isolated E2E test fixtures
+testing/fixtures/
 
 # OS & IDE
 .DS_Store
