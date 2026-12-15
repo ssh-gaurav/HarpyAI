@@ -1,0 +1,270 @@
+{
+  "timestamp_utc": "2026-12-15T06:08:49.067037+00:00",
+  "system_metrics": {
+    "rss_start_mb": 227.36,
+    "rss_end_mb": 274.25,
+    "cpu_percent": 0.0
+  },
+  "loopback_e2e": {
+    "capture_start_ok": true,
+    "traffic_generated": {
+      "http_requests_ok": 6,
+      "tcp_echos_ok": 6,
+      "ports_scanned": 14,
+      "open": 0,
+      "closed": 14
+    },
+    "ws_frame_keys": [
+      "new_alerts",
+      "stats",
+      "status"
+    ],
+    "loopback_stats": {
+      "mode": "live_capture",
+      "model_name": "improved_xgb_port_agnostic_behavioral",
+      "captured_packets": 307,
+      "enqueued_packets": 307,
+      "dropped_packets": 0,
+      "ignored_packets": 0,
+      "completed_flows": 64,
+      "valid_flows": 48,
+      "rejected_flows": 16,
+      "benign_predictions": 48,
+      "attack_predictions": 0,
+      "mean_batch_latency_ms": 30.14,
+      "packets_per_sec": 75.65,
+      "flows_per_sec": 15.77,
+      "elapsed_seconds": 4.058
+    },
+    "loopback_packets_captured": 307,
+    "npcap_loopback_supported": true,
+    "sessions_recorded": 3
+  },
+  "labeled_pcap_e2e": {
+    "improved_76": {
+      "summary": {
+        "mode": "pcap_replay",
+        "model_name": "improved_xgb_port_agnostic_behavioral",
+        "captured_packets": 32,
+        "enqueued_packets": 32,
+        "dropped_packets": 0,
+        "ignored_packets": 0,
+        "completed_flows": 10,
+        "valid_flows": 10,
+        "rejected_flows": 0,
+        "benign_predictions": 10,
+        "attack_predictions": 0,
+        "mean_batch_latency_ms": 14.743,
+        "packets_per_sec": 1006.38,
+        "flows_per_sec": 314.49,
+        "elapsed_seconds": 0.032
+      },
+      "db_alerts_returned_by_api": 78,
+      "binary_metrics": {
+        "TP": 0,
+        "TN": 6,
+        "FP": 0,
+        "FN": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "multiclass_macro_f1": 0.375,
+      "per_flow_predictions": [
+        {
+          "flow": "127.0.0.1:51000->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 0.9999,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:51001->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 0.9999,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:51002->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 0.9999,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:51003->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 0.9999,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:52000->127.0.0.1:18090",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:52001->127.0.0.1:18091",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:52002->127.0.0.1:18092",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:52003->127.0.0.1:18093",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:53000->127.0.0.1:5353",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        },
+        {
+          "flow": "127.0.0.1:53001->127.0.0.1:5353",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.474
+        }
+      ]
+    },
+    "baseline_69": {
+      "summary": {
+        "mode": "pcap_replay",
+        "model_name": "baseline_xgb_69_features",
+        "captured_packets": 32,
+        "enqueued_packets": 32,
+        "dropped_packets": 0,
+        "ignored_packets": 0,
+        "completed_flows": 10,
+        "valid_flows": 10,
+        "rejected_flows": 0,
+        "benign_predictions": 10,
+        "attack_predictions": 0,
+        "mean_batch_latency_ms": 11.09,
+        "packets_per_sec": 1203.75,
+        "flows_per_sec": 376.17,
+        "elapsed_seconds": 0.027
+      },
+      "db_alerts_returned_by_api": 88,
+      "binary_metrics": {
+        "TP": 0,
+        "TN": 6,
+        "FP": 0,
+        "FN": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "multiclass_macro_f1": 0.375,
+      "per_flow_predictions": [
+        {
+          "flow": "127.0.0.1:51000->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:51001->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:51002->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:51003->127.0.0.1:18080",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:52000->127.0.0.1:18090",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:52001->127.0.0.1:18091",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:52002->127.0.0.1:18092",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:52003->127.0.0.1:18093",
+          "expected": "PortScan",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:53000->127.0.0.1:5353",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        },
+        {
+          "flow": "127.0.0.1:53001->127.0.0.1:5353",
+          "expected": "BENIGN",
+          "predicted": "BENIGN",
+          "is_attack": false,
+          "confidence": 1.0,
+          "latency_ms": 1.109
+        }
+      ]
+    }
+  },
+  "external_pcap_replay": null
+}
